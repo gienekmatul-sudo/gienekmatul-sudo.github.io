@@ -147,3 +147,18 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #1b4d36;
 }
+/* Tresc wpisow bloga. Strona nie ma wtyczki @tailwindcss/typography, wiec klasy
+   "prose prose-lg" nic nie robily: tekst mial 16 px, cienka czcionke i waska kolumne. */
+article .max-w-3xl:has(> .prose) { max-width: 56rem; }
+article .prose { font-size: 1.0625rem; line-height: 1.8; font-weight: 400; }
+article .prose p { margin-bottom: 1.25em; }
+article .prose p.text-xl { font-size: 1.25rem; line-height: 1.7; }
+article .prose h2 { font-size: 1.625rem; line-height: 1.3; }
+article .prose h3 { font-size: 1.375rem; line-height: 1.35; }
+article .prose li { margin-bottom: 0.5em; }
+@media (min-width: 768px) {
+	article .prose { font-size: 1.1875rem; }
+	article .prose p.text-xl { font-size: 1.4375rem; }
+	article .prose h2 { font-size: 2rem; }
+	article .prose h3 { font-size: 1.5rem; }
+}

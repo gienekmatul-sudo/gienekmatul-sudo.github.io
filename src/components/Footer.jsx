@@ -69,6 +69,10 @@ const Footer = memo(() => {
                 <ChevronRight className='w-4 h-4 text-primary group-hover:text-accent transition-colors' />
                 <span>Porównywarka kredytów hipotecznych</span>
               </Link>
+              <Link to="/kalkulator-rodzinnego-kredytu-mieszkaniowego" className='flex items-center gap-2 hover:text-accent transition-colors group'>
+                <ChevronRight className='w-4 h-4 text-primary group-hover:text-accent transition-colors' />
+                <span>Kalkulator Rodzinnego Kredytu Mieszkaniowego</span>
+              </Link>
               {/* Statyczne podstrony usług i opinii (pliki w public/) - zwykłe <a>, nie <Link> */}
               {serviceLinks.map((item) => (
                 <a key={item.href} href={item.href} className='flex items-center gap-2 hover:text-accent transition-colors group'>
