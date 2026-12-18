@@ -91,7 +91,7 @@ const BlogPostKredytDlaSingla = () => {
         <div className="relative h-[400px] w-full mb-8 rounded-b-lg shadow-lg overflow-hidden">
           <div className="absolute inset-0 bg-black/40 z-10 pointer-events-none"></div>
           <div className="absolute inset-0">
-            <LazyImage src={post.featuredImage} alt="Brama Portowa w Szczecinie – kredyt hipoteczny dla singla na własne mieszkanie" className="w-full h-full absolute inset-0 object-cover" priority={true} />
+            <LazyImage src={post.featuredImage} alt="Wały Chrobrego w Szczecinie z lotu ptaka – kredyt hipoteczny dla singla na własne mieszkanie" className="w-full h-full absolute inset-0 object-cover" priority={true} />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-graphite/90 via-graphite/40 to-transparent z-10 pointer-events-none" />
           <div className="relative z-20 max-w-4xl mx-auto px-4 h-full flex flex-col justify-end pb-12">

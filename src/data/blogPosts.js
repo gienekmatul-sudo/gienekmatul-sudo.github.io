@@ -7,8 +7,8 @@ export const blogPosts = [
     date: '2026-12-18',
     author: 'Jakub Matul',
     category: 'Poradniki',
-    image: '/images/brama-portowa-szczecin.webp',
-    featuredImage: '/images/brama-portowa-szczecin.webp',
+    image: '/images/waly-chrobrego-szczecin.webp',
+    featuredImage: '/images/waly-chrobrego-szczecin.webp',
     content: ''
   },
   {
