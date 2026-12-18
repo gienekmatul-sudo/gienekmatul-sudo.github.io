@@ -1,11 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { ChevronDown } from 'lucide-react';
+import { Helmet } from 'react-helmet';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const FAQ = () => {
@@ -34,8 +30,21 @@ const FAQ = () => {
     }
   ];
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+
   return (
     <section id="faq" className="py-16 md:py-24 bg-white" ref={ref}>
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      </Helmet>
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial="hidden"
@@ -55,18 +64,18 @@ const FAQ = () => {
           variants={variants.slideInUp}
           className="bg-secondary/30 p-6 md:p-8 rounded-2xl border border-secondary"
         >
-          <Accordion type="single" collapsible className="w-full">
+          {/* Natywne <details>: pytania i odpowiedzi są w HTML i działają bez JavaScriptu */}
+          <div className="w-full">
             {faqs.map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`} className="border-b border-border/50 last:border-0">
-                <AccordionTrigger className="text-left text-lg font-medium text-foreground hover:text-primary transition-colors py-5">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-base text-muted-foreground pb-5 leading-relaxed">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
+              <details key={index} className="group border-b border-border/50 last:border-0">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-lg font-medium text-foreground transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
+                  <h3 className="m-0 font-sans text-lg font-medium text-inherit">{faq.question}</h3>
+                  <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <p className="m-0 pb-5 text-base leading-relaxed text-muted-foreground">{faq.answer}</p>
+              </details>
             ))}
-          </Accordion>
+          </div>
         </motion.div>
       </div>
     </section>

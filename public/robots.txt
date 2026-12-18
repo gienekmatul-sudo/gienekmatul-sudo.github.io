@@ -1,3 +1,16 @@
+# Wyszukiwarki i wyszukiwanie AI: pełny dostęp do treści
+User-agent: Googlebot
+Allow: /
+Disallow: /dziekuje
+
+User-agent: Bingbot
+Allow: /
+Disallow: /dziekuje
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /dziekuje
+
 User-agent: *
 Allow: /
 Disallow: /dziekuje

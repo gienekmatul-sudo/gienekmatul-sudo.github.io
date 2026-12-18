@@ -43,37 +43,88 @@
 		<script type="application/ld+json">
 		{
 			"@context": "https://schema.org",
-			"@type": "FinancialService",
-			"@id": "https://jakubmatul.pl/#business",
-			"name": "Jakub Matul - ekspert kredytowy",
-			"description": "Doradca kredytowy w Szczecinie. Kredyty hipoteczne, gotówkowe, konsolidacyjne i finansowanie dla firm. Bezpłatna konsultacja i porównanie ofert wielu banków.",
-			"url": "https://jakubmatul.pl",
-			"telephone": "+48 573 255 069",
-			"address": {
-				"@type": "PostalAddress",
-				"streetAddress": "ul. Monte Cassino 6/12",
-				"addressLocality": "Szczecin",
-				"postalCode": "70-464",
-				"addressCountry": "PL"
-			},
-			"geo": {
-				"@type": "GeoCoordinates",
-				"latitude": 53.43248,
-				"longitude": 14.54414
-			},
-			"areaServed": ["Szczecin", "Police", "Stargard", "Goleniów", "województwo zachodniopomorskie"],
-			"openingHoursSpecification": {
-				"@type": "OpeningHoursSpecification",
-				"dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-				"opens": "09:00",
-				"closes": "21:00"
-			},
-			"priceRange": "Bezpłatna konsultacja",
-			"founder": {
-				"@type": "Person",
-				"name": "Jakub Matul",
-				"jobTitle": "Ekspert kredytowy"
-			}
+			"@graph": [
+				{
+					"@type": [
+						"LocalBusiness",
+						"FinancialService"
+					],
+					"@id": "https://jakubmatul.pl/#business",
+					"name": "Jakub Matul - ekspert kredytowy",
+					"description": "Doradca kredytowy w Szczecinie. Kredyty hipoteczne, gotówkowe, konsolidacyjne i finansowanie dla firm. Bezpłatna konsultacja i porównanie ofert wielu banków.",
+					"url": "https://jakubmatul.pl/",
+					"image": "https://jakubmatul.pl/images/jakub-matul-portret.webp",
+					"telephone": "+48 573 255 069",
+					"address": {
+						"@type": "PostalAddress",
+						"streetAddress": "ul. Monte Cassino 6/12",
+						"addressLocality": "Szczecin",
+						"postalCode": "70-464",
+						"addressRegion": "zachodniopomorskie",
+						"addressCountry": "PL"
+					},
+					"geo": {
+						"@type": "GeoCoordinates",
+						"latitude": 53.43248,
+						"longitude": 14.54414
+					},
+					"areaServed": [
+						"Szczecin",
+						"Police",
+						"Stargard",
+						"Goleniów",
+						"województwo zachodniopomorskie"
+					],
+					"openingHoursSpecification": {
+						"@type": "OpeningHoursSpecification",
+						"dayOfWeek": [
+							"Monday",
+							"Tuesday",
+							"Wednesday",
+							"Thursday",
+							"Friday",
+							"Saturday"
+						],
+						"opens": "09:00",
+						"closes": "21:00"
+					},
+					"priceRange": "Bezpłatna konsultacja",
+					"founder": {
+						"@id": "https://jakubmatul.pl/#person"
+					},
+					"employee": {
+						"@id": "https://jakubmatul.pl/#person"
+					},
+					"sameAs": [
+						"https://www.facebook.com/EkspertKredytowyJakubMatul/",
+						"https://www.instagram.com/ekspertkredytowyszczecin/",
+						"https://www.youtube.com/@EkspertKredytowyJakubMatul"
+					]
+				},
+				{
+					"@type": "Person",
+					"@id": "https://jakubmatul.pl/#person",
+					"name": "Jakub Matul",
+					"jobTitle": "Ekspert kredytowy",
+					"url": "https://jakubmatul.pl/",
+					"image": "https://jakubmatul.pl/images/jakub-matul-portret.webp",
+					"telephone": "+48 573 255 069",
+					"address": {
+						"@type": "PostalAddress",
+						"streetAddress": "ul. Monte Cassino 6/12",
+						"addressLocality": "Szczecin",
+						"postalCode": "70-464",
+						"addressCountry": "PL"
+					},
+					"worksFor": {
+						"@id": "https://jakubmatul.pl/#business"
+					},
+					"sameAs": [
+						"https://www.linkedin.com/in/jakub-matul-84a6ba219/",
+						"https://www.tiktok.com/@jakubmatul"
+					]
+				}
+			]
 		}
 		</script>
 	<!-- Metricool: ładowany dopiero po zgodzie na cookies analityczne (baner zgód, klucz cookieConsent) -->
