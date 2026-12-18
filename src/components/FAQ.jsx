@@ -9,8 +9,8 @@ const FAQ = () => {
 
   const faqs = [
     {
-      question: "Ile to kosztuje?",
-      answer: "Nic. Moje wynagrodzenie pokrywają banki, dla Ciebie usługa jest w 100% bezpłatna — bez gwiazdek i ukrytych opłat."
+      question: "Czy ekspert kredytowy jest darmowy i kto mu płaci?",
+      answer: "Dla Ciebie moja pomoc jest bezpłatna przy każdym kredycie: hipotecznym, gotówkowym, konsolidacyjnym i firmowym. Nie płacisz za spotkanie, analizę zdolności, porównanie ofert ani za złożenie wniosków. Wynagrodzenie wypłaca bank, w którym podpiszesz umowę kredytu, a ja jako ekspert współpracujący z Lendi otrzymuję je z tego tytułu. Warunki kredytu ustala bank i są takie same jak przy wizycie w oddziale, a ja porównuję dla Ciebie oferty 15 banków przy kredycie hipotecznym."
     },
     {
       question: "Czy spotkanie do czegoś zobowiązuje?",
