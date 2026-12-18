@@ -29,6 +29,7 @@ const ThankYou = lazy(() => import('@/pages/ThankYou'));
 const KalkulatorKupnoNajem = lazy(() => import('@/pages/KalkulatorKupnoNajem'));
 const PorownywarkaKredytow = lazy(() => import('@/pages/PorownywarkaKredytow'));
 const KalkulatorRKM = lazy(() => import('@/pages/KalkulatorRKM'));
+const KalkulatorZdolnosci = lazy(() => import('@/pages/KalkulatorZdolnosci'));
 const Porownywarki = lazy(() => import('@/pages/Porownywarki'));
 
 // Domyślny adres kanoniczny i og:url dla każdej podstrony (bez parametrów i #hash).
@@ -90,6 +91,7 @@ function App() {
             <Route path="/kalkulator-kupno-czy-najem" element={<KalkulatorKupnoNajem />} />
             <Route path="/porownywarka-kredytow-hipotecznych" element={<PorownywarkaKredytow />} />
             <Route path="/porownywarki" element={<Porownywarki />} />
+            <Route path="/kalkulator-zdolnosci-kredytowej" element={<KalkulatorZdolnosci />} />
             <Route path="/kalkulator-rodzinnego-kredytu-mieszkaniowego" element={<KalkulatorRKM />} />
             <Route path="/dziekuje" element={<ThankYou />} />
           </Routes>

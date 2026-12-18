@@ -17,6 +17,7 @@ export const NARZEDZIA = [
 	{
 		name: 'Kalkulator zdolności kredytowej',
 		menu: 'Zdolność kredytowa',
+		to: '/kalkulator-zdolnosci-kredytowej',
 		desc: 'Ile pożyczy Ci bank przy Twoich dochodach i zobowiązaniach.',
 	},
 	{
