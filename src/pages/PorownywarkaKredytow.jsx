@@ -16,16 +16,19 @@ const WHATSAPP = 'https://wa.me/48573255069';
 const WIDGET_SRC = 'https://embed.lendi.pl/widget.js';
 const WIDGET_QUERY = '&primaryColor=%232D6A4F&secondaryColor=%23333533&dark=false&agentId=25804&utm_owner=25804&utm_fp_source_id=1691&utm_fp_partner_id=1933';
 
-// Skrypt dostawcy ładujemy raz. Sam wyszukuje kontenery .lendi-widget
-// (także dodane później - ma MutationObserver), więc działa po przejściu
-// na tę podstronę bez przeładowania. Nie ładuje się w trakcie prerenderu.
+// Skrypt dostawcy przy starcie jednorazowo wyszukuje kontenery .lendi-widget
+// i wstawia w nie iframe (potem nie obserwuje już strony). Dlatego wstawiamy
+// go od nowa przy każdym wejściu na podstronę, PO narysowaniu kontenera przez
+// Reacta. tools/prerender.mjs usuwa ten skrypt z gotowego HTML - inaczej
+// uruchomiłby się na kopii z prerenderu, którą React zaraz podmienia.
 function useLendiScript() {
 	useEffect(() => {
-		if (document.querySelector(`script[src="${WIDGET_SRC}"]`)) return;
+		document.querySelectorAll(`script[src="${WIDGET_SRC}"]`).forEach((el) => el.remove());
 		const s = document.createElement('script');
 		s.src = WIDGET_SRC;
 		s.async = true;
 		document.body.appendChild(s);
+		return () => s.remove();
 	}, []);
 }
 

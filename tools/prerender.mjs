@@ -117,6 +117,8 @@ async function main() {
 				root.setAttribute('data-prerendered', 'true');
 				// usun elementy dodane wylacznie w trakcie prerenderu
 				document.querySelectorAll('link[href^="http://127.0.0.1"]').forEach(e => e.remove());
+				// skrypty widżetów dodawane przez komponenty (np. Lendi) - komponent wstawi je sam po renderze
+				document.querySelectorAll('script[src*="embed.lendi.pl"]').forEach(e => e.remove());
 				return { html: '<!doctype html>\n' + document.documentElement.outerHTML, title: document.title, textLength: text.length, h1: document.querySelector('h1')?.textContent.trim() || '' };
 			});
 			await page.close();
