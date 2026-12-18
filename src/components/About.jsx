@@ -146,7 +146,7 @@ const About = () => {
 
                 <div className="mt-6 md:mt-8 pt-5 md:pt-6 border-t border-white/10 text-center">
                   <p className="text-[10px] md:text-xs text-gray-500 max-w-xs mx-auto">
-                    *Jako niezależny ekspert gwarantuję, że brak opłat nie wpływa na jakość przedstawianych ofert.
+                    *Jako ekspert gwarantuję, że brak opłat nie wpływa na jakość przedstawianych ofert.
                   </p>
                 </div>
               </div>

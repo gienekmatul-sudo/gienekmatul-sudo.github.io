@@ -122,7 +122,7 @@ const AboutMeSection = () => {
                  <div className="absolute bottom-8 right-8 bg-white/95 backdrop-blur-md p-4 rounded-xl shadow-lg border-l-4 border-accent max-w-[200px]">
                     <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">Doświadczenie</p>
                     <p className="text-sm font-medium text-graphite">
-                      Setki zrealizowanych marzeń o własnym domu.
+                      Ponad 150 kredytów od 2021 roku.
                     </p>
                  </div>
                </motion.div>

@@ -140,7 +140,7 @@ export const blogPosts = [
     slug: '5-bledow-kredyt-hipoteczny',
     title: '5 błędów przy kredycie hipotecznym, które kosztują fortunę [Poradnik 2025]',
     excerpt: 'Sprawdź, jakie błędy przy kredycie hipotecznym najczęściej popełniają Polacy.',
-    author: 'Niezależny ekspert kredytowy',
+    author: 'Jakub Matul',
     date: '2026-03-08',
     category: 'Poradniki',
     image: '/images/blog-5-bledow-kredyt-hipoteczny.webp',
