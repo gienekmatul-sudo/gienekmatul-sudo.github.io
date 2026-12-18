@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;700&family=Playfair+Display:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 154 41% 29%; 
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 154 41% 29%;
+    --accent: 141 41% 81%;
+    --accent-foreground: 154 41% 29%;
+    --foreground: 120 2% 20%; 
+    --background: 0 0% 100%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 120 2% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 120 2% 20%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 154 41% 29%;
+    --radius: 0.5rem;
+    
+    /* Animation Durations */
+    --anim-duration-fast: 0.3s;
+    --anim-duration-normal: 0.5s;
+    --anim-duration-slow: 0.8s;
+  }
+ 
+  .dark {
+    --background: 120 2% 20%;
+    --foreground: 0 0% 100%;
+    --primary: 141 41% 81%;
+    --primary-foreground: 154 41% 29%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 154 41% 29%;
+    --accent-foreground: 0 0% 100%;
+    --popover: 120 2% 20%;
+    --popover-foreground: 0 0% 100%;
+    --card: 120 2% 20%;
+    --card-foreground: 0 0% 100%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 141 41% 81%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Lato', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-display: swap;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    @apply text-foreground;
+    font-display: swap;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Mobile-first optimizations */
+@media (max-width: 768px) {
+  :root {
+    --anim-duration-fast: 0s;
+    --anim-duration-normal: 0s;
+    --anim-duration-slow: 0s;
+  }
+  
+  *, *::before, *::after {
+    animation-duration: var(--anim-duration-normal) !important;
+    animation-delay: 0s !important;
+  }
+
+  .animate-float, .animate-pulse-glow, .animate-gradient {
+    animation: none !important;
+  }
+}
+
+/* Custom Animation Keyframes */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(183, 228, 199, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(183, 228, 199, 0); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float {
+  animation: float 18s ease-in-out infinite; 
+  will-change: transform;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 6s infinite;
+  will-change: box-shadow;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 24s ease infinite; 
+  will-change: background-position;
+}
+
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+/* Scroll Bar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #2D6A4F;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1b4d36;
+}

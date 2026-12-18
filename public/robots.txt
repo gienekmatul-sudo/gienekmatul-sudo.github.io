@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /dziekuje
+
+Sitemap: https://jakubmatul.pl/sitemap.xml

@@ -1,0 +1,75 @@
+# jakubmatul.pl - konfiguracja dla hostingu cyber_Folks (LiteSpeed / Apache)
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1) Wymus HTTPS i domene bez "www" (tylko dla docelowej domeny,
+  #    zeby nie psuc testow na adresie tymczasowym hostingu)
+  RewriteCond %{HTTP_HOST} ^(www\.)?jakubmatul\.pl$ [NC]
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://jakubmatul.pl%{REQUEST_URI} [R=301,L]
+
+  # 2a) Bezposrednie wejscie na /blog/<slug>.html -> 301 na czysty adres /blog/<slug>
+  #     (THE_REQUEST = oryginalne zadanie przegladarki, wiec wewnetrzne przepisanie ponizej nie robi petli)
+  RewriteCond %{THE_REQUEST} \s/(blog/[^\s?]+)\.html[\s?]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # 2b) Wpisy bloga zapisane jako gotowy HTML (tools/prerender.mjs):
+  #    adres /blog/<slug> podaje plik /blog/<slug>.html bez zmiany adresu.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+
+  # 3) Aplikacja jednostronicowa (React Router): pozostale sciezki, ktore nie sa
+  #    plikiem ani katalogiem (np. /dziekuje) -> pusty szkielet aplikacji spa.html
+  #    (index.html to juz gotowa strona glowna). Prawdziwe pliki (np.
+  #    /uslugi/kredyt-hipoteczny.html, /opinie.html, /images/...) serwowane sa bezposrednio.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ spa.html [L]
+</IfModule>
+
+# Kompresja
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# Cache przegladarki
+<IfModule mod_headers.c>
+  # JS/CSS poza katalogiem assets/ (np. /css/strony.css bez hasha w nazwie) -> 1 dzien
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  # Zbudowane pliki w /assets/ maja hash w nazwie -> rok (regula w assets/.htaccess)
+  # Obrazy, fonty, ikony -> 30 dni
+  <FilesMatch "\.(png|jpe?g|gif|webp|avif|svg|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # HTML zawsze swiezy (zeby aktualizacje byly widoczne od razu)
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # Podstawowe naglowki bezpieczenstwa
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+# BEGIN AI-BOTS MODSEC
+# Blok zarzadzany przez cyber_Folks: DirectAdmin -> Blokowanie botow AI -> Rate Limiting (ModSecurity).
+# Wylacza limit zapytan dla botow wyszukiwarek/asystentow AI (bez tego dostaja blad 429).
+# Przy zmianie ustawien w panelu skopiuj aktualny blok z serwera tutaj, inaczej wgranie strony go nadpisze.
+# OAI-SearchBot (OpenAI)
+SecRuleRemoveById 8800120-8800129
+# Applebot (Apple)
+SecRuleRemoveById 8800140-8800149
+# GPTBot (OpenAI)
+SecRuleRemoveById 8800150-8800159
+# PerplexityBot (Perplexity)
+SecRuleRemoveById 8800200-8800209
+# ClaudeBot (Anthropic)
+SecRuleRemoveById 8800230-8800239
+# END AI-BOTS MODSEC

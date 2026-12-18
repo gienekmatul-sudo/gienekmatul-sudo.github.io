@@ -1,0 +1,8 @@
+# Pliki w tym katalogu generuje Vite z hashem w nazwie - bezpieczny dlugi cache.
+# Musi byc w <FilesMatch>, bo sekcje FilesMatch z nadrzednego .htaccess sa scalane
+# po zwyklych dyrektywach i inaczej przykrylyby ten naglowek.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
