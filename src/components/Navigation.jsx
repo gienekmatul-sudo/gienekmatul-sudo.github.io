@@ -1,14 +1,18 @@
 import React, { useState, useEffect, useCallback, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Building, Video } from 'lucide-react';
+import { Menu, X, Building, Video, ChevronDown } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Logo from '@/components/Logo';
 import { BOOKING_OFFICE_URL, BOOKING_ONLINE_URL } from '@/lib/booking';
+import { NARZEDZIA, NARZEDZIA_PATH } from '@/data/narzedzia';
+
+const MENU_NARZEDZIA = NARZEDZIA.filter((n) => n.to);
 
 const Navigation = memo(() => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isToolsOpen, setIsToolsOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -66,7 +70,7 @@ const Navigation = memo(() => {
     { name: 'O mnie', id: 'about-me-section' },
     { name: 'Usługi', id: 'services' },
     { name: 'Blog', id: 'blog' },
-    { name: 'Porównywarka', id: 'porownywarka', to: '/porownywarka-kredytow-hipotecznych' },
+    { name: 'Porównywarki', id: 'porownywarki', to: NARZEDZIA_PATH, children: MENU_NARZEDZIA },
     { name: 'Kontakt', id: 'contact' }
   ];
 
@@ -74,6 +78,7 @@ const Navigation = memo(() => {
   const handleNavClick = (link) => {
     if (link.to) {
       setIsMobileMenuOpen(false);
+      setIsToolsOpen(false);
       if (location.pathname !== link.to) navigate(link.to);
       window.scrollTo({ top: 0 });
     } else {
@@ -106,7 +111,51 @@ const Navigation = memo(() => {
 
             {/* Desktop Navigation */}
             <div className='hidden xl:flex items-center gap-7'>
-              {navLinks.map((link, index) => (
+              {navLinks.map((link, index) => link.children ? (
+                <motion.div
+                  key={link.id}
+                  initial={isMobile ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 * index }}
+                  className="relative"
+                  onMouseEnter={() => setIsToolsOpen(true)}
+                  onMouseLeave={() => setIsToolsOpen(false)}
+                  onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setIsToolsOpen(false); }}
+                  onKeyDown={(e) => { if (e.key === 'Escape') setIsToolsOpen(false); }}
+                >
+                  <button
+                    onClick={() => handleNavClick(link)}
+                    onFocus={() => setIsToolsOpen(true)}
+                    aria-haspopup="true"
+                    aria-expanded={isToolsOpen}
+                    className='flex items-center gap-1 text-white/80 hover:text-accent transition-colors duration-200 font-medium font-serif tracking-wide text-sm uppercase py-2 whitespace-nowrap'
+                  >
+                    {link.name}
+                    <ChevronDown className={`w-4 h-4 transition-transform ${isToolsOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  {isToolsOpen && (
+                    <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3">
+                      <div className="w-72 bg-white text-graphite shadow-xl border border-graphite/10 py-2">
+                        {link.children.map((c) => (
+                          <button
+                            key={c.to}
+                            onClick={() => handleNavClick(c)}
+                            className={`block w-full text-left px-5 py-2.5 text-[15px] hover:bg-[#FBFAF7] hover:text-primary ${location.pathname === c.to ? 'text-primary font-bold' : ''}`}
+                          >
+                            {c.menu}
+                          </button>
+                        ))}
+                        <button
+                          onClick={() => handleNavClick(link)}
+                          className="block w-full text-left px-5 pt-3 pb-2 mt-1 border-t border-graphite/10 text-[13px] font-bold text-primary hover:underline underline-offset-4"
+                        >
+                          Wszystkie porównywarki →
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </motion.div>
+              ) : (
                 <motion.button
                   key={link.id}
                   initial={isMobile ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
@@ -177,13 +226,27 @@ const Navigation = memo(() => {
               >
                 <div className="pb-6 pt-2 flex flex-col gap-2">
                   {navLinks.map((link, i) => (
-                    <button
-                      key={link.id}
-                      onClick={() => handleNavClick(link)}
-                      className='block w-full text-left py-4 text-white/90 hover:text-accent hover:bg-white/5 transition-colors duration-200 px-6 font-serif text-lg border-b border-white/5 last:border-0 min-h-[48px]'
-                    >
-                      {link.name}
-                    </button>
+                    <div key={link.id} className='border-b border-white/5 last:border-0'>
+                      <button
+                        onClick={() => handleNavClick(link)}
+                        className='block w-full text-left py-4 text-white/90 hover:text-accent hover:bg-white/5 transition-colors duration-200 px-6 font-serif text-lg min-h-[48px]'
+                      >
+                        {link.name}
+                      </button>
+                      {link.children && (
+                        <div className='pb-2 -mt-1'>
+                          {link.children.map((c) => (
+                            <button
+                              key={c.to}
+                              onClick={() => handleNavClick(c)}
+                              className='block w-full text-left py-2.5 pl-10 pr-6 text-white/75 hover:text-accent hover:bg-white/5 text-base min-h-[44px]'
+                            >
+                              {c.menu}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   ))}
                   
                   <div className="px-6 pt-4 pb-2 flex flex-col gap-3">
