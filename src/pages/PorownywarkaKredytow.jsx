@@ -77,7 +77,7 @@ const PorownywarkaKredytow = () => {
 					</nav>
 
 					<header className="mt-6 md:mt-10 max-w-3xl">
-						<h1 className="font-serif text-[34px] leading-[1.1] md:text-[52px] text-graphite">Porównywarka kredytów hipotecznych</h1>
+						<h1 className="font-sans font-bold tracking-tight text-[34px] leading-[1.1] md:text-[52px] text-graphite">Porównywarka kredytów hipotecznych</h1>
 						<p className="mt-4 text-lg md:text-xl text-graphite/75 leading-relaxed">
 							Wpisz cenę mieszkania, wkład własny i okres spłaty. Zobaczysz obok siebie aktualne oferty banków:
 							ratę, oprocentowanie, RRSO i całkowity koszt kredytu. Bez logowania.
@@ -86,8 +86,8 @@ const PorownywarkaKredytow = () => {
 
 					<section className="mt-10 md:mt-14">
 						<h2 className="flex items-baseline gap-3 border-b-2 border-graphite pb-2">
-							<span className="font-serif text-sm text-graphite/50">01</span>
-							<span className="font-serif text-xl text-graphite">Oferty banków</span>
+							<span className="font-sans font-bold text-sm text-graphite/40 tabular-nums">01</span>
+							<span className="font-sans font-bold text-xl text-graphite">Oferty banków</span>
 						</h2>
 						<div className="mt-6 -mx-5 sm:mx-0 bg-white sm:border sm:border-graphite/15">
 							<div
@@ -105,14 +105,14 @@ const PorownywarkaKredytow = () => {
 
 					<section className="mt-14 max-w-3xl">
 						<h2 className="flex items-baseline gap-3 border-b-2 border-graphite pb-2">
-							<span className="font-serif text-sm text-graphite/50">02</span>
-							<span className="font-serif text-xl text-graphite">Co dalej z wynikiem</span>
+							<span className="font-sans font-bold text-sm text-graphite/40 tabular-nums">02</span>
+							<span className="font-sans font-bold text-xl text-graphite">Co dalej z wynikiem</span>
 						</h2>
 						<div className="mt-6 flex gap-5">
 							<img src="/images/jakub-matul-portret.webp" alt="Jakub Matul" width="72" height="72" loading="lazy"
 								className="w-16 h-16 md:w-[72px] md:h-[72px] object-cover object-top shrink-0" />
 							<div>
-								<p className="font-serif text-2xl leading-tight">Najniższa rata w tabeli to nie zawsze najtańszy kredyt</p>
+								<p className="font-sans font-bold text-2xl leading-tight">Najniższa rata w tabeli to nie zawsze najtańszy kredyt</p>
 								<p className="mt-2 text-graphite/75 leading-relaxed">
 									Porównywarka liczy na typowych założeniach. Ja sprawdzam, ile realnie pożyczy Ci każdy bank, jakie
 									produkty dodatkowe trzeba wziąć i ile kredyt kosztuje po 5 latach, a nie tylko w pierwszym miesiącu.

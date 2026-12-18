@@ -75,8 +75,8 @@ function Rozdzial({ nr, title, children }) {
   return (
     <section className="mt-8 first:mt-0">
       <h3 className="flex items-baseline gap-3 border-b-2 border-graphite pb-2">
-        <span className="font-serif text-sm text-graphite/50">{nr}</span>
-        <span className="font-serif text-xl text-graphite">{title}</span>
+        <span className="font-sans font-bold text-sm text-graphite/40 tabular-nums">{nr}</span>
+        <span className="font-sans font-bold text-xl text-graphite">{title}</span>
       </h3>
       {children}
     </section>
@@ -171,7 +171,7 @@ const KalkulatorKupnoNajem = () => {
           </nav>
 
           <header className="mt-6 md:mt-10 max-w-3xl">
-            <h1 className="font-serif text-[34px] leading-[1.1] md:text-[52px] text-graphite">Kupić czy wynajmować?</h1>
+            <h1 className="font-sans font-bold tracking-tight text-[34px] leading-[1.1] md:text-[52px] text-graphite">Kupić czy wynajmować?</h1>
             <p className="mt-4 text-lg md:text-xl text-graphite/75 leading-relaxed">
               Klienci pytają mnie o to co tydzień. Wpisz swoje liczby, a kalkulator porówna dwie drogi: kredyt na mieszkanie
               albo najem i odkładanie pieniędzy, które poszłyby na wkład i ratę.
@@ -259,8 +259,8 @@ const KalkulatorKupnoNajem = () => {
               <details className="mt-8 group">
                 <summary className="cursor-pointer list-none flex items-baseline justify-between border-b-2 border-graphite pb-2">
                   <span className="flex items-baseline gap-3">
-                    <span className="font-serif text-sm text-graphite/50">05</span>
-                    <span className="font-serif text-xl">Pozostałe założenia</span>
+                    <span className="font-sans font-bold text-sm text-graphite/40 tabular-nums">05</span>
+                    <span className="font-sans font-bold text-xl">Pozostałe założenia</span>
                   </span>
                   <span className="text-[13px] text-graphite/55 group-open:hidden">pokaż</span>
                   <span className="text-[13px] text-graphite/55 hidden group-open:inline">ukryj</span>
@@ -285,7 +285,7 @@ const KalkulatorKupnoNajem = () => {
             {/* ---------------- WYNIK ---------------- */}
             <div id="wynik" className="lg:sticky lg:top-28 scroll-mt-28">
               <div className="flex items-baseline justify-between border-b-2 border-graphite pb-2">
-                <h2 className="font-serif text-xl">Wynik</h2>
+                <h2 className="font-sans font-bold text-xl">Wynik</h2>
                 <div className="text-[13px] tabular-nums" role="group" aria-label="Horyzont">
                   <span className="text-graphite/55">horyzont</span>
                   {[5, 10].map((h) => (
@@ -297,7 +297,7 @@ const KalkulatorKupnoNajem = () => {
                 </div>
               </div>
 
-              <p className="mt-6 font-serif text-[28px] md:text-[40px] leading-[1.15]" aria-live="polite">
+              <p className="mt-6 font-sans text-[28px] md:text-[40px] leading-[1.2] tracking-tight" aria-live="polite">
                 Po {horyzont} latach {kupnoLepsze ? 'kupno' : 'najem'} wychodzi lepiej o{' '}
                 <span className={kupnoLepsze ? 'text-primary' : 'text-graphite'} style={{ boxShadow: `inset 0 -0.18em 0 ${kupnoLepsze ? '#B7E4C7' : '#e7e5e4'}` }}>
                   {zl(roznica)}
@@ -348,7 +348,7 @@ const KalkulatorKupnoNajem = () => {
               <div className="mt-10 grid sm:grid-cols-2 gap-8">
                 <div>
                   <div className="text-[13px] text-graphite/55">Rata miesięczna</div>
-                  <div className="mt-1 font-serif text-[32px] tabular-nums">{nf2.format(w.rata)}&nbsp;zł</div>
+                  <div className="mt-1 font-sans font-bold text-[32px] tabular-nums">{nf2.format(w.rata)}&nbsp;zł</div>
                   <div className="text-[13px] text-graphite/55">raty równe, kredyt {zl(w.kredyt)}</div>
                 </div>
                 <div>
@@ -373,7 +373,7 @@ const KalkulatorKupnoNajem = () => {
                 <img src="/images/jakub-matul-portret.webp" alt="Jakub Matul" width="72" height="72" loading="lazy"
                   className="w-16 h-16 md:w-[72px] md:h-[72px] object-cover object-top shrink-0" />
                 <div>
-                  <h2 className="font-serif text-2xl leading-tight">Policz to na moich liczbach</h2>
+                  <h2 className="font-sans font-bold text-2xl leading-tight">Policz to na moich liczbach</h2>
                   <p className="mt-2 text-graphite/75 leading-relaxed">
                     Kalkulator pokazuje kierunek. Ile realnie pożyczy Ci bank i na jaki procent, zależy od Twojej zdolności
                     i ofert z danego miesiąca. To sprawdzam na bezpłatnej konsultacji.
@@ -395,7 +395,7 @@ const KalkulatorKupnoNajem = () => {
 
           {/* jak liczy */}
           <section className="mt-20 max-w-3xl border-t border-graphite/20 pt-10">
-            <h2 className="font-serif text-2xl md:text-3xl">Jak to jest liczone</h2>
+            <h2 className="font-sans font-bold text-2xl md:text-3xl">Jak to jest liczone</h2>
             <div className="mt-5 space-y-4 text-graphite/80 leading-relaxed text-[16px]">
               <p>
                 <b>Kupno.</b> Bierzesz kredyt w ratach równych na cenę mieszkania minus wkład. Po kilku latach liczę, ile jest warte mieszkanie
