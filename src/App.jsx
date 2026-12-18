@@ -24,6 +24,7 @@ const BlogPostKredytHipotecznyB2b = lazy(() => import('@/pages/BlogPostKredytHip
 const BlogPostRefinansowanieSzczecin = lazy(() => import('@/pages/BlogPostRefinansowanieSzczecin'));
 const BlogPostWkladWlasny = lazy(() => import('@/pages/BlogPostWkladWlasny'));
 const BlogPostMieszkanieOdDewelopera = lazy(() => import('@/pages/BlogPostMieszkanieOdDewelopera'));
+const BlogPostKredytDlaSingla = lazy(() => import('@/pages/BlogPostKredytDlaSingla'));
 const ThankYou = lazy(() => import('@/pages/ThankYou'));
 const KalkulatorKupnoNajem = lazy(() => import('@/pages/KalkulatorKupnoNajem'));
 const PorownywarkaKredytow = lazy(() => import('@/pages/PorownywarkaKredytow'));
@@ -82,6 +83,7 @@ function App() {
             <Route path="/blog/refinansowanie-kredytu-hipotecznego-szczecin" element={<BlogPostRefinansowanieSzczecin />} />
             <Route path="/blog/wklad-wlasny-kredyt-hipoteczny-szczecin" element={<BlogPostWkladWlasny />} />
             <Route path="/blog/mieszkanie-od-dewelopera-kredyt-hipoteczny-szczecin" element={<BlogPostMieszkanieOdDewelopera />} />
+            <Route path="/blog/kredyt-hipoteczny-dla-singla-szczecin" element={<BlogPostKredytDlaSingla />} />
             <Route path="/blog/:id" element={<BlogPost />} />
             <Route path="/kalkulator-kupno-czy-najem" element={<KalkulatorKupnoNajem />} />
             <Route path="/porownywarka-kredytow-hipotecznych" element={<PorownywarkaKredytow />} />

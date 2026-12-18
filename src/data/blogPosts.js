@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    id: 'kredyt-hipoteczny-dla-singla-szczecin',
+    slug: 'kredyt-hipoteczny-dla-singla-szczecin',
+    title: 'Kredyt hipoteczny dla singla w Szczecinie — jak kupić mieszkanie na jeden dochód (2026)',
+    excerpt: 'Kupujesz mieszkanie sam? Jak bank liczy zdolność singla, ile kosztuje 40 m² w Szczecinie i jak pomaga gwarancja BGK w Rodzinnym Kredycie Mieszkaniowym.',
+    date: '2026-12-18',
+    author: 'Jakub Matul',
+    category: 'Poradniki',
+    image: '/images/brama-portowa-szczecin.webp',
+    featuredImage: '/images/brama-portowa-szczecin.webp',
+    content: ''
+  },
+  {
     id: 'mieszkanie-od-dewelopera-kredyt-hipoteczny-szczecin',
     slug: 'mieszkanie-od-dewelopera-kredyt-hipoteczny-szczecin',
     title: 'Mieszkanie od dewelopera w Szczecinie na kredyt hipoteczny — krok po kroku (2026)',
