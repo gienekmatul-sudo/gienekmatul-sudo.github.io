@@ -11,9 +11,10 @@ const DESCRIPTION = 'Porównaj aktualne oferty kredytów hipotecznych z wielu ba
 
 const PHONE = '573 255 069';
 const PHONE_LINK = 'tel:+48573255069';
+const WHATSAPP = 'https://wa.me/48573255069';
 
 const WIDGET_SRC = 'https://embed.lendi.pl/widget.js';
-const WIDGET_QUERY = '&primaryColor=%230A68EB&secondaryColor=%23172C57&dark=false&agentId=25804&utm_owner=25804&utm_fp_source_id=1691&utm_fp_partner_id=1933';
+const WIDGET_QUERY = '&primaryColor=%232D6A4F&secondaryColor=%23333533&dark=false&agentId=25804&utm_owner=25804&utm_fp_source_id=1691&utm_fp_partner_id=1933';
 
 // Skrypt dostawcy ładujemy raz. Sam wyszukuje kontenery .lendi-widget
 // (także dodane później - ma MutationObserver), więc działa po przejściu
@@ -68,55 +69,70 @@ const PorownywarkaKredytow = () => {
 			</Helmet>
 
 			<main className="bg-[#FBFAF7] pt-24 pb-28 md:pb-20 text-graphite">
-				<div className="max-w-3xl mx-auto px-4 sm:px-6">
-					<nav className="text-sm text-graphite/55 mb-6" aria-label="Okruszki">
-						<Link to="/" className="hover:text-primary">Strona główna</Link>
+				<div className="max-w-6xl mx-auto px-5 sm:px-8">
+					<nav aria-label="Ścieżka nawigacji" className="text-[13px] text-graphite/55 pt-4">
+						<Link to="/" className="hover:text-primary underline-offset-4 hover:underline">Strona główna</Link>
 						<span className="mx-2">/</span>
 						<span>Porównywarka kredytów</span>
 					</nav>
 
-					<h1 className="font-serif text-3xl md:text-4xl font-bold leading-tight">
-						Porównywarka kredytów hipotecznych
-					</h1>
-					<p className="mt-4 text-lg leading-relaxed text-graphite/80">
-						Wpisz kwotę kredytu, wartość nieruchomości i okres spłaty, a zobaczysz aktualne oferty banków
-						obok siebie: wysokość raty, oprocentowanie, RRSO i całkowity koszt kredytu. Porównanie jest
-						bezpłatne i nie wymaga logowania.
-					</p>
-					<p className="mt-3 leading-relaxed text-graphite/80">
-						Wyniki są orientacyjne. Ostateczna oferta zależy od Twojej zdolności kredytowej, wkładu własnego,
-						formy zatrudnienia i polityki banku w dniu złożenia wniosku. Jeśli chcesz, przejdę z Tobą przez
-						wyniki, sprawdzę zdolność w kilku bankach i pomogę wybrać ofertę, która naprawdę wychodzi najtaniej
-						w Twojej sytuacji.
-					</p>
-				</div>
+					<header className="mt-6 md:mt-10 max-w-3xl">
+						<h1 className="font-serif text-[34px] leading-[1.1] md:text-[52px] text-graphite">Porównywarka kredytów hipotecznych</h1>
+						<p className="mt-4 text-lg md:text-xl text-graphite/75 leading-relaxed">
+							Wpisz cenę mieszkania, wkład własny i okres spłaty. Zobaczysz obok siebie aktualne oferty banków:
+							ratę, oprocentowanie, RRSO i całkowity koszt kredytu. Bez logowania.
+						</p>
+					</header>
 
-				<div className="max-w-5xl mx-auto px-2 sm:px-6 mt-8">
-					<div
-						className="lendi-widget"
-						data-query={WIDGET_QUERY}
-						data-widget-name="LightComparerWidget"
-						data-height="2350"
-					/>
-				</div>
+					<section className="mt-10 md:mt-14">
+						<h2 className="flex items-baseline gap-3 border-b-2 border-graphite pb-2">
+							<span className="font-serif text-sm text-graphite/50">01</span>
+							<span className="font-serif text-xl text-graphite">Oferty banków</span>
+						</h2>
+						<div className="mt-6 -mx-5 sm:mx-0 bg-white sm:border sm:border-graphite/15">
+							<div
+								className="lendi-widget"
+								data-query={WIDGET_QUERY}
+								data-widget-name="LightComparerWidget"
+								data-height="2350"
+							/>
+						</div>
+						<p className="mt-4 text-[13px] text-graphite/55 max-w-3xl">
+							Wyniki są orientacyjne i nie stanowią oferty. Ostateczne warunki zależą od Twojej zdolności kredytowej,
+							wkładu własnego, formy zatrudnienia i polityki banku w dniu złożenia wniosku.
+						</p>
+					</section>
 
-				<div className="max-w-3xl mx-auto px-4 sm:px-6 mt-10 border-t-2 border-graphite pt-6">
-					<h2 className="font-serif text-2xl font-bold">Chcesz omówić wynik?</h2>
-					<p className="mt-3 leading-relaxed text-graphite/80">
-						Konsultacja jest bezpłatna – w biurze w Szczecinie (ul. Monte Cassino 6/12) albo online.
-						Zadzwoń pod{' '}
-						<a href={PHONE_LINK} className="font-semibold text-primary hover:underline">{PHONE}</a>{' '}
-						lub{' '}
-						<a href={BOOKING_OFFICE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
-							wybierz termin spotkania
-						</a>.
-					</p>
-					<p className="mt-3 text-sm text-graphite/60">
-						Zobacz też:{' '}
-						<Link to="/kalkulator-kupno-czy-najem" className="text-primary hover:underline">kalkulator „kupno czy najem”</Link>{' '}
-						i{' '}
-						<Link to="/blog/kredyt-hipoteczny-szczecin" className="text-primary hover:underline">poradnik o kredycie hipotecznym</Link>.
-					</p>
+					<section className="mt-14 max-w-3xl">
+						<h2 className="flex items-baseline gap-3 border-b-2 border-graphite pb-2">
+							<span className="font-serif text-sm text-graphite/50">02</span>
+							<span className="font-serif text-xl text-graphite">Co dalej z wynikiem</span>
+						</h2>
+						<div className="mt-6 flex gap-5">
+							<img src="/images/jakub-matul-portret.webp" alt="Jakub Matul" width="72" height="72" loading="lazy"
+								className="w-16 h-16 md:w-[72px] md:h-[72px] object-cover object-top shrink-0" />
+							<div>
+								<p className="font-serif text-2xl leading-tight">Najniższa rata w tabeli to nie zawsze najtańszy kredyt</p>
+								<p className="mt-2 text-graphite/75 leading-relaxed">
+									Porównywarka liczy na typowych założeniach. Ja sprawdzam, ile realnie pożyczy Ci każdy bank, jakie
+									produkty dodatkowe trzeba wziąć i ile kredyt kosztuje po 5 latach, a nie tylko w pierwszym miesiącu.
+									Konsultacja jest bezpłatna: w biurze w Szczecinie (ul. Monte Cassino 6/12) albo online.
+								</p>
+								<div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
+									<a href={PHONE_LINK} className="font-semibold bg-primary text-white px-4 py-2.5 hover:bg-primary-dark">Zadzwoń: {PHONE}</a>
+									<a href={BOOKING_OFFICE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4">Wybierz termin spotkania</a>
+									<a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4">Napisz na WhatsApp</a>
+								</div>
+								<p className="mt-3 text-[13px] text-graphite/55">Jakub Matul, ekspert kredytowy, Szczecin</p>
+							</div>
+						</div>
+						<p className="mt-10 text-[15px] text-graphite/70">
+							Zobacz też:{' '}
+							<Link to="/kalkulator-kupno-czy-najem" className="text-primary underline underline-offset-4">kalkulator „kupno czy najem”</Link>{' '}
+							i{' '}
+							<Link to="/blog/kredyt-hipoteczny-szczecin" className="text-primary underline underline-offset-4">poradnik o kredycie hipotecznym w Szczecinie</Link>.
+						</p>
+					</section>
 				</div>
 			</main>
 		</>

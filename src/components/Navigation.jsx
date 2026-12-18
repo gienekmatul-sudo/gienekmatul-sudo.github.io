@@ -66,8 +66,20 @@ const Navigation = memo(() => {
     { name: 'O mnie', id: 'about-me-section' },
     { name: 'Usługi', id: 'services' },
     { name: 'Blog', id: 'blog' },
+    { name: 'Porównywarka', id: 'porownywarka', to: '/porownywarka-kredytow-hipotecznych' },
     { name: 'Kontakt', id: 'contact' }
   ];
+
+  // Pozycje z "to" to osobne podstrony (nie sekcje strony głównej)
+  const handleNavClick = (link) => {
+    if (link.to) {
+      setIsMobileMenuOpen(false);
+      if (location.pathname !== link.to) navigate(link.to);
+      window.scrollTo({ top: 0 });
+    } else {
+      scrollToSection(link.id);
+    }
+  };
 
   return (
     <>
@@ -93,15 +105,15 @@ const Navigation = memo(() => {
             </motion.div>
 
             {/* Desktop Navigation */}
-            <div className='hidden lg:flex items-center gap-8'>
+            <div className='hidden xl:flex items-center gap-7'>
               {navLinks.map((link, index) => (
                 <motion.button
                   key={link.id}
                   initial={isMobile ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 * index }}
-                  onClick={() => scrollToSection(link.id)}
-                  className='text-white/80 hover:text-accent transition-colors duration-200 font-medium font-serif tracking-wide text-sm uppercase relative group py-2'
+                  onClick={() => handleNavClick(link)}
+                  className='text-white/80 hover:text-accent transition-colors duration-200 font-medium font-serif tracking-wide text-sm uppercase relative group py-2 whitespace-nowrap'
                 >
                   {link.name}
                   <motion.span 
@@ -145,7 +157,7 @@ const Navigation = memo(() => {
 
             {/* Mobile Menu Button */}
             <button
-              className='lg:hidden text-white hover:text-accent transition-colors p-2 -mr-2 min-h-[48px] min-w-[48px] flex items-center justify-center'
+              className='xl:hidden text-white hover:text-accent transition-colors p-2 -mr-2 min-h-[48px] min-w-[48px] flex items-center justify-center'
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -161,13 +173,13 @@ const Navigation = memo(() => {
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={isMobile ? { height: 0, opacity: 1 } : { opacity: 0, height: 0 }}
                 transition={{ duration: 0.3, ease: "easeInOut" }}
-                className='lg:hidden overflow-hidden bg-primary rounded-b-xl border-t border-white/10'
+                className='xl:hidden overflow-hidden bg-primary rounded-b-xl border-t border-white/10'
               >
                 <div className="pb-6 pt-2 flex flex-col gap-2">
                   {navLinks.map((link, i) => (
                     <button
                       key={link.id}
-                      onClick={() => scrollToSection(link.id)}
+                      onClick={() => handleNavClick(link)}
                       className='block w-full text-left py-4 text-white/90 hover:text-accent hover:bg-white/5 transition-colors duration-200 px-6 font-serif text-lg border-b border-white/5 last:border-0 min-h-[48px]'
                     >
                       {link.name}
