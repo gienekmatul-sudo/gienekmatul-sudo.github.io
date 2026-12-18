@@ -43,7 +43,7 @@ const MIME = {
 function getRoutes() {
 	const app = fs.readFileSync(path.join(ROOT, 'src', 'App.jsx'), 'utf8');
 	const paths = [...app.matchAll(/<Route\s+path="([^"]+)"/g)].map(m => m[1]);
-	return paths.filter(p => p === '/' || p.startsWith('/kalkulator-') || (p.startsWith('/blog/') && !p.includes(':')));
+	return paths.filter(p => p === '/' || p.startsWith('/kalkulator-') || p.startsWith('/porownywarka-') || (p.startsWith('/blog/') && !p.includes(':')));
 }
 
 function outFile(route) {

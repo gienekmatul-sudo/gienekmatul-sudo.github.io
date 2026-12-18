@@ -26,6 +26,7 @@ const BlogPostWkladWlasny = lazy(() => import('@/pages/BlogPostWkladWlasny'));
 const BlogPostMieszkanieOdDewelopera = lazy(() => import('@/pages/BlogPostMieszkanieOdDewelopera'));
 const ThankYou = lazy(() => import('@/pages/ThankYou'));
 const KalkulatorKupnoNajem = lazy(() => import('@/pages/KalkulatorKupnoNajem'));
+const PorownywarkaKredytow = lazy(() => import('@/pages/PorownywarkaKredytow'));
 
 // Domyślny adres kanoniczny i og:url dla każdej podstrony (bez parametrów i #hash).
 // Strony z własnym <Helmet> (np. Home, wpisy bloga) nadpisują te wartości,
@@ -83,6 +84,7 @@ function App() {
             <Route path="/blog/mieszkanie-od-dewelopera-kredyt-hipoteczny-szczecin" element={<BlogPostMieszkanieOdDewelopera />} />
             <Route path="/blog/:id" element={<BlogPost />} />
             <Route path="/kalkulator-kupno-czy-najem" element={<KalkulatorKupnoNajem />} />
+            <Route path="/porownywarka-kredytow-hipotecznych" element={<PorownywarkaKredytow />} />
             <Route path="/dziekuje" element={<ThankYou />} />
           </Routes>
         </Suspense>

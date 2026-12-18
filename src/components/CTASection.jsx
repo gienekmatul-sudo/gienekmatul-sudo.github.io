@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { BOOKING_OFFICE_URL, BOOKING_ONLINE_URL } from '@/lib/booking';
 
@@ -34,6 +35,12 @@ const CTASection = () => {
             </Button>
           </div>
         </div>
+        <p className="mt-4 text-sm text-graphite/70 text-center md:text-left">
+          Wolisz najpierw sam sprawdzić raty?{' '}
+          <Link to="/porownywarka-kredytow-hipotecznych" className="font-semibold text-primary hover:underline">
+            Porównaj oferty banków w porównywarce →
+          </Link>
+        </p>
       </div>
     </section>
   );
