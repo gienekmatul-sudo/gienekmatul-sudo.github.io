@@ -15,7 +15,7 @@ const TrustBadge = ({ className = '' }) => {
         ))}
       </div>
       <span className="group-hover:underline underline-offset-4 decoration-current/50">
-        5,0 w Google · opinie klientów ze Szczecina
+        5,0 w Google · 31 opinii klientów ze Szczecina
       </span>
     </a>
   );
