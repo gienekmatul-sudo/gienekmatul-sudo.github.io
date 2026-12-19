@@ -49,7 +49,7 @@ const socialLinks = [
   },
   {
     name: 'YouTube', // Added YouTube link
-    url: 'https://www.youtube.com/@EkspertKredytowyJakubMatul', // Updated YouTube URL
+    url: 'https://www.youtube.com/@ekspertkredytowyszczecin', // Updated YouTube URL
     icon: Youtube,
     color: 'hover:text-[#FF0000]' // YouTube red
   }
