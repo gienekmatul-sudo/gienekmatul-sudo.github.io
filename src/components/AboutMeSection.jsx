@@ -43,7 +43,7 @@ const AboutMeSection = () => {
                     Jakub Matul
                   </h2>
                   <p className="text-xl md:text-2xl text-primary font-medium mb-8">
-                    Ekspert kredytowy · Lendi
+                    Ekspert kredytowy · Szczecin
                   </p>
                   
                   <div className="space-y-8 text-gray-600 leading-relaxed text-lg">
@@ -54,7 +54,7 @@ const AboutMeSection = () => {
                         <Award className="w-5 h-5 text-accent" /> Konkretnie o finansach
                       </h3>
                       <p>
-                        Zaczynałem w Banku Millennium, dziś jako ekspert kredytowy współpracujący z Lendi szukam najlepszych rozwiązań dla Ciebie. Przejmuję biurokrację, kompletuję dokumenty i pilnuję procesu w banku. Zyskujesz czas, pieniądze i święty spokój.
+                        Zaczynałem w Banku Millennium, dziś jako ekspert kredytowy szukam najlepszych rozwiązań dla Ciebie. Przejmuję biurokrację, kompletuję dokumenty i pilnuję procesu w banku. Zyskujesz czas, pieniądze i święty spokój.
                       </p>
                       <ul className="mt-5 grid sm:grid-cols-2 gap-x-6 gap-y-2 text-base text-graphite">
                         <li><strong>Od 2021 r.</strong> w branży kredytowej</li>

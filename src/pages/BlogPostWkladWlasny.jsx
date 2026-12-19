@@ -210,7 +210,7 @@ const BlogPostWkladWlasny = () => {
               <strong>1. Rodzinny Kredyt Mieszkaniowy z gwarancją BGK.</strong> W ramach tego programu Bank Gospodarstwa Krajowego może zagwarantować brakującą część wkładu — do 100 000 zł. Program skierowany jest do osób, które nie mają własnego mieszkania (z wyjątkami dla rodzin z dziećmi), a przy narodzinach kolejnych dzieci przewiduje spłatę rodzinną części kredytu. Oferuje go tylko kilka banków, a limity cenowe są zmieniane co kwartał — dlatego dostępność i warunki zawsze sprawdzam na bieżąco dla konkretnego klienta.
             </p>
             <p>
-              <strong>2. Wkład niepieniężny.</strong> Rolę wkładu może pełnić działka (przy budowie domu), wpłaty już dokonane na rzecz dewelopera albo dodatkowe zabezpieczenie na innej nieruchomości, np. mieszkaniu rodziców — oczywiście za ich zgodą.
+              <strong>2. Wkład niepieniężny.</strong> Rolę wkładu może pełnić działka (przy budowie domu) albo wpłaty już dokonane na rzecz dewelopera.
             </p>
             <p>
               <strong>3. Darowizna od rodziny.</strong> Pieniądze od najbliższych to popularne źródło wkładu. Kluczowe jest, by darowizna była dobrze udokumentowana (przelew z opisem, umowa) i — jeśli trzeba — zgłoszona do urzędu skarbowego, żeby skorzystać ze zwolnienia od podatku.

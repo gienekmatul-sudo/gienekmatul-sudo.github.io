@@ -37,7 +37,7 @@ const Footer = memo(() => {
               Jakub Matul - ekspert kredytowy, ul. Monte Cassino 6/12, 70-464 Szczecin, tel. 573 255 069
             </p>
             <p className='text-accent-light/60 mt-2 font-light text-xs'>
-              Wpis do rejestru pośredników kredytu hipotecznego KNF: <a href='https://rejestry.knf.gov.pl/' target='_blank' rel='noopener noreferrer' className='underline underline-offset-2 hover:text-accent'>RHA0021012</a> · Ekspert kredytowy współpracujący z Lendi
+              Wpis do rejestru pośredników kredytu hipotecznego KNF: <a href='https://rejestry.knf.gov.pl/' target='_blank' rel='noopener noreferrer' className='underline underline-offset-2 hover:text-accent'>RHA0021012</a>
             </p>
             {/* Social Media Links */}
             <div className="mt-6">
