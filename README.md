@@ -59,7 +59,7 @@ jakubmatul-site/
 | Obrazy | wrzuć oryginał (png/jpg) do `images-src/`, uruchom `npm run images` (powstaje `public/images/nazwa.webp`) i odwołaj się jako `/images/nazwa.webp`. Rozmiary i jakość dobiera skrypt `tools/optimize-images.mjs` po prefiksie nazwy (`logo-`, `blog-` ...) |
 | Loga banków | `src/components/BankCarousel.jsx` + pliki `public/images/logo-*.png` |
 | Podstrony usług | `public/uslugi/*.html` (zwykły HTML, styl w `public/css/strony.css`) |
-| Landing page pod reklamy Meta | `public/rodzinny-kredyt-mieszkaniowy.html` (adres `/rodzinny-kredyt-mieszkaniowy`, noindex). ID piksela: `META_PIXEL_ID` w skrypcie na dole. **Limity ceny za m² trzeba aktualizować co kwartał** (bgk.pl) |
+| Przekierowanie z `/rodzinny-kredyt-mieszkaniowy` | `public/rodzinny-kredyt-mieszkaniowy.html` prowadzi do `/uslugi/kredyt-bez-wkladu-wlasnego.html`. Wcześniejszy landing page z quizem jest w historii gita (commit `49917dd`) |
 | Title / description / Open Graph strony głównej | `index.html` (oraz `<Helmet>` w `src/pages/Home.jsx`) |
 | Google Analytics | identyfikator `G-KSDRZ89LWG` w `index.html` |
 | Formularz „oddzwonię” | endpoint Formspree w `src/components/ContactForm.jsx` |
