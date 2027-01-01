@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    id: 'nadplata-kredytu-hipotecznego-szczecin',
+    slug: 'nadplata-kredytu-hipotecznego-szczecin',
+    title: 'Nadpłata kredytu hipotecznego w Szczecinie — krótszy okres czy niższa rata? (2027)',
+    excerpt: 'Skrócić okres czy obniżyć ratę? Ile kosztuje nadpłata, ile oszczędzisz na odsetkach i kiedy możesz stracić dopłaty. Przepisy i wyliczenia na 2027 rok.',
+    date: '2027-01-01',
+    author: 'Jakub Matul',
+    category: 'Poradniki',
+    image: '/images/brama-portowa-szczecin.webp',
+    featuredImage: '/images/brama-portowa-szczecin.webp',
+    content: ''
+  },
+  {
     id: 'kredyt-hipoteczny-dla-singla-szczecin',
     slug: 'kredyt-hipoteczny-dla-singla-szczecin',
     title: 'Kredyt hipoteczny dla singla w Szczecinie — jak kupić mieszkanie na jeden dochód (2026)',
